@@ -1,25 +1,40 @@
 def analyze_text(text, top_n):
-    words = text.split()
-    print(words)
-    
-    frequency = {}
-    
-    for word in words:
-        if word in frequency:
-            frequency[word] += 2
+    words = []
+    for a in text.split(" "):
+        word = a.lower()
+        word = santize(word)
+        words.append(word)
+
+    new = dict()
+    output =  dict()
+
+    longest = {}
+    smallest = {}
+
+    for x in words:
+        if x in new:
+            new[x] += 1
         else:
-            frequency[word] = 1
+            new[x] = 1
+    output["frequency"] = new
+    maxlength = max(words)
+    minlength = min(words)
+    longest["longest_word"] = maxlength
+    smallest["smallest_word"] = minlength
     
-    longest_word = ""
-    for word in words:
-        if len(word) > len(longest_word):
-            longest_word = word
-    print(longest_word)
-    
-    if len(frequency) > 0:
-        frequency.pop(next(iter(frequency)))
-    
-    return {
-        "frequency": frequency,
-        "longest_word": longest_word
-    }
+    output.update(longest)
+    output.update(smallest)
+    return output
+
+def santize(text):
+    special_char = ["(", ".", ',', "!", "?", ";", ":"]
+    for b in special_char:
+        if b in text:
+            #print(a.lower())
+            t= text.replace(b, "")
+            #print(text.replace(b, ""))
+            return(text.replace(b, ""))
+
+        else:
+            t = text
+    return t
